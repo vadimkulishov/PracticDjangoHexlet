@@ -1,0 +1,57 @@
+# ----------------------
+# Python
+# ----------------------
+*.pyc
+*.pyo
+__pycache__/
+*.pyd
+*.pdb
+
+# ----------------------
+# Virtual Environment
+# ----------------------
+venv/
+.env/
+.env.* 
+
+# ----------------------
+# Django
+# ----------------------
+*.sqlite3
+db.sqlite3
+*.log
+*.pot
+*.py[cod]
+*.cover
+*.pydevproject
+
+# Media / Uploaded files
+media/
+uploads/
+
+# Static files (if generated)
+staticfiles/
+static/
+
+# Migrations (если хочешь хранить, можно убрать)
+*/migrations/*.py
+!*/migrations/__init__.py
+
+# ----------------------
+# IDE / Editor
+# ----------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# ----------------------
+# Environment
+# ----------------------
+.env
+.env.local
+.env.production

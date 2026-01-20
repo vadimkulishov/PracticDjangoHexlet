@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить статью</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f4f6f8;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 640px;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            color: #1f2933;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 15px;
+            resize: vertical;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 14px;
+            background: #6366f1;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: #4f46e5;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .errors {
+            margin-top: 18px;
+            padding: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            color: #991b1b;
+            font-size: 14px;
+        }
+
+        .errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .articles {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .articles h2 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2933;
+        }
+
+        .article-item {
+            padding: 20px;
+            border-radius: 12px;
+            background: #f9fafb;
+            margin-bottom: 16px;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .article-date {
+            margin-top: 4px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .article-content {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .empty {
+            color: #6b7280;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>Добавить статью</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Сохранить</button>
+        </form>
+        <div class="articles">
+            <h2>Опубликованные статьи</h2>
+
+            {% for article in articles %}
+                <div class="article-item">
+                    <div class="article-title">{{ article.title }}</div>
+                    <div class="article-date">
+                        {{ article.created_at|date:"d.m.Y H:i" }}
+                    </div>
+                    <div class="article-content">
+                        {{ article.content }}
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty">Пока статей нет</p>
+            {% endfor %}
+        </div>
+
+
+        {% if form.errors %}
+            <div class="errors">
+                <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
